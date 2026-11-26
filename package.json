@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build && node scripts/postbuild-og.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@types/mdx": "^2.0.14",
