@@ -8,6 +8,7 @@
 npm run dev      # 本地开发，http://localhost:3000
 npm run build    # 生产构建（构建时校验 frontmatter）
 npm run lint     # ESLint 检查
+npm run typecheck # 类型检查（tsc --noEmit，只报错不产出文件）
 ```
 
 ## 内容怎么写
