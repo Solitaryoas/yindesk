@@ -18,6 +18,7 @@
     "context-rot",
     "agent-closed-loop",
     "agent-pipeline-acceptance",
+    "devops-cicd",
     "openviking",
     "elasticsearch-intro",
     "elasticsearch-rag",
