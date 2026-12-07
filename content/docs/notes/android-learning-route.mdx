@@ -1,0 +1,912 @@
+---
+title: Android 学习路线（27 个练习单元）
+description: 从 Kotlin 基础到 Binder/AIDL 的 27 个练习单元，每个单元一个当天 Demo 加可验证的验收标准
+topics: [Android, Kotlin, 学习方法]
+---
+
+学 Android 的主线是 27 个练习单元：前面铺 Kotlin 和 Java 基础，中间是四大组件、存储、网络、协程、Compose 和架构，最后落到性能、稳定性和底层原理。每个单元都配一个当天能写完的 Demo 和几条验收标准，验收不过就停在原地补齐，不靠看完视频往下赶。
+
+## 1. Kotlin 基础
+
+**学习分支**
+
+- 变量、常量、基本类型
+- 函数、默认参数、命名参数
+- 类、对象、接口
+- List、Set、Map
+- 空安全、可空类型、非空断言、Elvis 操作符
+- Lambda、map、filter、sortedBy、forEach
+
+**当天 Demo**：学生成绩管理器。
+
+**需求**
+
+- 使用 Kotlin 实现。
+- 支持添加学生姓名和成绩。
+- 支持展示所有学生。
+- 支持计算平均分。
+- 支持按成绩从高到低排序。
+- 支持筛选不及格学生。
+- 输入为空或成绩非法时要提示错误。
+
+**验收标准**
+
+- 能独立写 data class Student。
+- 能熟练使用集合操作符。
+- 能解释 Kotlin 空安全如何减少空指针问题。
+
+**总结**
+
+- Kotlin 相比 Java 在空安全、函数式集合处理、数据类上提高了业务开发效率。
+- 可空类型要求开发者显式处理 null，减少运行时 NPE。
+
+## 2. Kotlin 进阶
+
+**学习分支**
+
+- data class
+- sealed class / sealed interface
+- object / companion object
+- 泛型
+- 高阶函数
+- 扩展函数
+- lazy 委托
+- let、run、also、apply、with
+
+**当天 Demo**：ResultState 状态封装 Demo。
+
+**需求**
+
+- 定义 sealed class `ResultState<T>`。
+- 包含 Loading、`Success<T>`、Error。
+- 模拟 3 个请求：成功、失败、延迟返回列表。
+- 使用 when 处理状态。
+- 给 `List<T>` 写 safeFirst() 扩展函数。
+- 给字符串写 isValidPhone() 扩展函数。
+
+**验收标准**
+
+- 能解释 sealed class 为什么适合表达有限状态。
+- 能解释泛型 T 的作用。
+- 能区分 apply 和 also 的使用场景。
+
+**总结**
+
+- sealed class 常用于 UIState、网络结果、业务状态建模，可以让 when 分支更安全。
+- 扩展函数适合补充工具能力，但不能滥用成隐式复杂逻辑。
+
+## 3. Java + 计算机网络基础
+
+**学习分支**
+
+- Kotlin 面向对象、集合、泛型、异常
+- 线程、线程池、Runnable、Callable、Future
+- 进程与线程
+- HTTP/HTTPS 基础
+
+**当天 Demo**：Kotlin 线程池任务执行器。
+
+**需求**
+
+- 使用 Kotlin 创建固定大小线程池。
+- 提交 5 个任务。
+- 每个任务打印任务名、线程名、开始时间、结束时间。
+- 至少一个任务模拟异常。
+- 主线程等待所有任务结束。
+
+**验收标准**
+
+- 能解释线程池为什么比频繁创建线程更好。
+- 能解释 Runnable 和 Callable 的区别。
+- 能说清进程与线程区别。
+
+**总结**
+
+- Android 主线程负责 UI，耗时任务必须放到子线程，否则可能导致卡顿或 ANR。
+- 线程池通过复用线程降低创建和销毁成本。
+
+## 4. Android 工程入门 + Activity
+
+**学习分支**
+
+- Android Studio 项目结构
+- Gradle、Manifest、res 目录
+- Activity 生命周期
+- Intent 参数传递
+- 启动模式
+- 任务栈
+- 横竖屏切换
+
+**当天 Demo**：页面生命周期观察器。
+
+**需求**
+
+- 创建 A、B 两个 Activity。
+- A 跳转 B，B 返回 A。
+- 每个生命周期方法打印日志。
+- 横竖屏切换观察生命周期。
+- 使用 Intent 从 A 给 B 传字符串。
+- 分别测试 standard 和 singleTop。
+
+**验收标准**
+
+- 能画出 Activity 生命周期。
+- 能解释 onCreate、onStart、onResume 的区别。
+- 能解释配置变更为什么会导致页面重建。
+
+**总结**
+
+- Activity 是页面承载单元，生命周期受用户操作、系统资源、配置变更影响。
+- 启动模式主要解决重复实例、任务栈复用、页面入口复用问题。
+
+## 5. Fragment + Navigation 思想
+
+**学习分支**
+
+- Fragment 生命周期
+- FragmentManager
+- FragmentTransaction
+- Fragment 与 Activity 通信
+- Fragment 之间通信
+- 底部 Tab
+- 返回栈基础
+
+**当天 Demo**：底部 Tab Demo。
+
+**需求**
+
+- 创建首页、消息、我的 3 个 Fragment。
+- 使用底部 Tab 切换。
+- 首页计数器切换后状态不丢失。
+- 消息页展示简单列表。
+- 我的页展示用户信息。
+- 不重复创建 Fragment。
+
+**验收标准**
+
+- 能解释 Fragment 生命周期和 Activity 生命周期的关系。
+- 能说明 show/hide、replace 的差异。
+- 能保证 Tab 切换状态不丢失。
+
+**总结**
+
+- Fragment 适合做页面内模块化，Activity 负责容器和路由，Fragment 负责局部 UI。
+- Fragment 使用不当容易出现生命周期错乱、状态丢失和重复创建。
+
+## 6. XML/View + RecyclerView
+
+**学习分支**
+
+- LinearLayout、FrameLayout、ConstraintLayout
+- TextView、ImageView、Button、EditText
+- RecyclerView
+- Adapter、ViewHolder
+- DiffUtil
+- 点击事件、空状态
+
+**当天 Demo**：联系人列表。
+
+**需求**
+
+- 使用 XML 实现页面。
+- 列表至少 30 条假数据。
+- 每条展示头像、姓名、手机号。
+- 点击进入详情页。
+- 支持按姓名搜索。
+- 搜索无结果时展示空状态。
+
+**验收标准**
+
+- 能写基本 XML 页面。
+- 能使用 RecyclerView 展示列表。
+- 能解释 ViewHolder 复用机制。
+
+**总结**
+
+- RecyclerView 通过 ViewHolder 复用减少频繁创建 View 的成本。
+- DiffUtil 用于计算新旧列表差异，减少无意义刷新。
+
+## 7. 自定义 View + 事件分发
+
+**学习分支**
+
+- View 绘制流程
+- onMeasure、onLayout、onDraw
+- Canvas、Paint、Path
+- invalidate、requestLayout
+- dispatchTouchEvent、onInterceptTouchEvent、onTouchEvent
+- 滑动冲突基础
+
+**当天 Demo**：圆形进度条。
+
+**需求**
+
+- 自定义 CircleProgressView。
+- 支持进度、最大进度、颜色、文字配置。
+- 中间显示百分比。
+- 点击按钮后从 0 动画到 100。
+- 横竖屏切换后进度不丢失。
+
+**验收标准**
+
+- 能解释 measure、layout、draw 三步。
+- 能说明 invalidate 和 requestLayout 的区别。
+- 能解释事件从 Activity 到 View 的分发链路。
+
+**总结**
+
+- 自定义 View 的核心是测量尺寸、确定位置、绘制内容。
+- 事件分发决定触摸事件由哪个 View 消费，是解决滑动冲突的基础。
+
+## 8. 四大组件 + Service/Broadcast
+
+**学习分支**
+
+- Activity、Service、BroadcastReceiver、ContentProvider
+- 前台服务
+- 系统广播
+- 应用内通信方式
+- 后台限制
+
+**当天 Demo**：下载任务模拟器。
+
+**需求**
+
+- Activity 启动 Service。
+- Service 模拟下载，每 500ms 增加 10% 进度。
+- 通过广播或回调通知页面更新进度。
+- 页面退出后任务仍可继续一段时间。
+- 下载完成后展示完成状态。
+
+**验收标准**
+
+- 能解释四大组件各自职责。
+- 能解释普通 Service 和前台 Service 的区别。
+- 能说明后台限制对 Service 的影响。
+
+**总结**
+
+- Service 不等于子线程，它默认仍运行在主线程，耗时任务要主动切线程。
+- Android 新版本对后台执行限制更严格，需要根据场景选择 WorkManager、前台服务或短任务。
+
+## 9. Handler + Looper
+
+**学习分支**
+
+- Handler
+- Looper
+- MessageQueue
+- Message
+- 主线程消息循环
+- 延迟任务
+- 内存泄漏风险
+
+**当天 Demo**：倒计时器。
+
+**需求**
+
+- 输入倒计时时长。
+- 点击开始后每秒更新 UI。
+- 支持暂停、继续、取消。
+- 倒计时结束展示提示。
+- 页面销毁时移除未执行消息。
+
+**验收标准**
+
+- 能解释为什么子线程不能直接更新 UI。
+- 能解释 Handler、Looper、MessageQueue 的关系。
+- 能说明 Handler 泄漏风险和解决方式。
+
+**总结**
+
+- Android 主线程通过 Looper 持续从 MessageQueue 取消息并分发执行。
+- Handler 是线程间切换和消息投递的上层工具。
+
+## 10. 本地存储
+
+**学习分支**
+
+- SharedPreferences
+- DataStore
+- 文件存储
+- SQLite
+- Room
+- Entity、Dao、Database
+- 数据迁移基础
+
+**当天 Demo**：Room 笔记 App。
+
+**需求**
+
+- 支持新增、编辑、删除、查询笔记。
+- 使用 Room 保存笔记。
+- 使用 DataStore 保存夜间模式开关。
+- App 重启后数据不丢失。
+- 搜索无结果时展示空状态。
+
+**验收标准**
+
+- 能解释 SP、DataStore、Room 的适用场景。
+- 能写 Room CRUD。
+- 能说明数据库迁移为什么重要。
+
+**总结**
+
+- 小型配置适合 DataStore，结构化业务数据适合 Room。
+- Room 提供编译期 SQL 校验和对象映射，降低直接使用 SQLite 的成本。
+
+## 11. 权限 + 系统能力
+
+**学习分支**
+
+- 普通权限、危险权限
+- 运行时权限申请
+- 权限拒绝和永久拒绝
+- 相册/媒体权限
+- 相机权限
+- 定位权限
+- 通知权限
+- Android 版本差异
+
+**当天 Demo**：头像选择器。
+
+**需求**
+
+- 页面展示默认头像。
+- 点击头像申请相册或媒体权限。
+- 授权后选择图片并展示。
+- 拒绝后展示提示。
+- 永久拒绝后引导到设置页。
+
+**验收标准**
+
+- 能处理授权、拒绝、永久拒绝。
+- 能说出危险权限需要运行时申请。
+- 能关注不同 Android 版本权限变化。
+
+**总结**
+
+- 权限处理不仅是调用 API，还要覆盖拒绝、永久拒绝、版本差异和用户解释。
+- 权限申请应遵循最小必要原则。
+
+## 12. 网络请求
+
+**学习分支**
+
+- HTTP 方法、状态码
+- JSON
+- OkHttp
+- Retrofit
+- 拦截器
+- 超时、重试
+- Token
+- 统一错误处理
+
+**当天 Demo**：Retrofit 天气查询。
+
+**需求**
+
+- 输入城市名。
+- 点击查询展示 loading。
+- 成功后展示城市、温度、天气描述。
+- 失败后展示错误和重试按钮。
+- 使用 Retrofit + OkHttp。
+- 无真实接口时用 Mock 数据。
+
+**验收标准**
+
+- 能封装基础网络层。
+- 能处理 loading、success、error。
+- 能解释 OkHttp 拦截器作用。
+
+**总结**
+
+- Retrofit 负责接口声明和数据转换，OkHttp 负责底层 HTTP 请求。
+- 拦截器适合做日志、公共参数、Token、缓存等横切逻辑。
+
+## 13. 协程基础
+
+**学习分支**
+
+- suspend
+- CoroutineScope
+- Dispatchers.Main / IO / Default
+- withContext
+- Job
+- 取消
+- 超时
+
+**当天 Demo**：协程版天气查询。
+
+**需求**
+
+- 在天气 Demo 基础上改造。
+- 网络请求使用协程。
+- 页面销毁后请求自动取消。
+- 请求超时展示提示。
+- 连续点击查询时取消上一次请求。
+
+**验收标准**
+
+- 能解释 suspend 不等于切线程。
+- 能使用 withContext 切到 IO 线程。
+- 能避免 GlobalScope。
+
+**总结**
+
+- 协程是异步编程模型，能用同步写法表达异步逻辑。
+- 结构化并发要求协程生命周期受 Scope 管理，避免任务泄漏。
+
+## 14. 协程进阶 + Flow 入门
+
+**学习分支**
+
+- 协程异常处理
+- SupervisorJob
+- Flow
+- StateFlow
+- SharedFlow
+- debounce
+- distinctUntilChanged
+- collectLatest
+
+**当天 Demo**：搜索联想。
+
+**需求**
+
+- 输入框输入关键词。
+- 延迟 500ms 搜索。
+- 连续输入只展示最后一次结果。
+- 相同关键词不重复搜索。
+- 搜索中展示 loading。
+- 搜索失败展示错误。
+
+**验收标准**
+
+- 能解释冷流和热流。
+- 能解释 debounce 和 collectLatest。
+- 能使用 StateFlow 表达 UI 状态。
+
+**总结**
+
+- Flow 适合处理异步数据流，StateFlow 常用于暴露 UI 状态。
+- collectLatest 可以在新数据到来时取消旧任务，适合搜索场景。
+
+## 15. ViewModel + Lifecycle + 状态管理
+
+**学习分支**
+
+- ViewModel
+- LifecycleOwner
+- SavedStateHandle
+- UI State
+- UI Event
+- 生命周期安全收集
+- 配置变更恢复
+
+**当天 Demo**：状态不丢失计数器。
+
+**需求**
+
+- 页面展示数字。
+- 点击按钮加 1。
+- 横竖屏切换后数字不丢失。
+- 使用 SavedStateHandle 尽量恢复进程重建前状态。
+- 页面展示 Lifecycle 状态日志。
+
+**验收标准**
+
+- 能解释 ViewModel 为什么能跨配置变更保存数据。
+- 能说明 ViewModel 不应持有 Activity 引用。
+- 能区分状态和一次性事件。
+
+**总结**
+
+- ViewModel 用于保存和管理 UI 相关数据，生命周期长于 Activity/Fragment 的视图重建。
+- UI State 应该可重复渲染，一次性事件如 Toast、导航要单独处理。
+
+## 16. Compose 基础
+
+**学习分支**
+
+- Composable
+- Modifier
+- Column、Row、Box
+- LazyColumn
+- remember
+- mutableStateOf
+- Material 组件
+- 主题
+
+**当天 Demo**：Compose 联系人列表。
+
+**需求**
+
+- 用 Compose 重写联系人列表。
+- 展示联系人列表。
+- 支持搜索。
+- 支持空状态、加载状态。
+- 点击联系人进入详情展示。
+
+**验收标准**
+
+- 能用 Compose 写基础页面。
+- 能解释声明式 UI 和传统 View 的区别。
+- 能正确使用 remember 管理简单状态。
+
+**总结**
+
+- Compose 通过状态驱动 UI，状态变化触发重组。
+- Modifier 用于描述布局、绘制、点击等修饰能力。
+
+## 17. Compose 进阶
+
+**学习分支**
+
+- 状态提升
+- 重组
+- derivedStateOf
+- LaunchedEffect
+- DisposableEffect
+- 动画
+- LazyColumn 性能注意点
+
+**当天 Demo**：购物车 Demo。
+
+**需求**
+
+- 商品列表展示名称、单价、数量。
+- 支持增加、减少数量。
+- 数量为 0 时可以删除。
+- 总价自动更新。
+- 删除商品有动画。
+- 状态放在上层管理。
+
+**验收标准**
+
+- 能解释状态提升。
+- 能解释重组发生原因。
+- 能避免把复杂业务逻辑写在 Composable 内。
+
+**总结**
+
+- Compose 中 UI 应尽量无状态，状态由上层持有并通过事件回传修改。
+- 副作用 API 用于处理不属于纯 UI 渲染的逻辑，如启动协程、注册监听。
+
+## 18. MVVM/MVI 架构
+
+**学习分支**
+
+- MVVM
+- MVI
+- 单向数据流 UDF
+- Repository
+- UseCase
+- UI State
+- UI Event
+- 单一数据源
+
+**当天 Demo**：架构版购物车。
+
+**需求**
+
+- 重构购物车 Demo。
+- 拆分 UI、ViewModel、Repository。
+- UI 只负责展示状态和发送事件。
+- ViewModel 负责状态管理。
+- Repository 负责数据来源。
+- 统一封装 CartUiState。
+
+**验收标准**
+
+- 能解释 UI、ViewModel、Repository 各自职责。
+- 能说明单向数据流的收益。
+- 能避免 UI 直接访问数据源。
+
+**总结**
+
+- 架构分层的目标是降低耦合、提高可测试性和可维护性。
+- Repository 屏蔽数据来源，UI 层不关心数据来自网络还是数据库。
+
+## 19. Hilt 依赖注入
+
+**学习分支**
+
+- 依赖倒置
+- Hilt 注解
+- Module
+- Provides / Binds
+- SingletonComponent
+- ViewModel 注入
+- Fake 实现替换
+
+**当天 Demo**：Hilt 版购物车。
+
+**需求**
+
+- 给购物车 Demo 接入 Hilt。
+- Repository 通过接口注入。
+- 提供 RealCartRepository 和 FakeCartRepository。
+- Debug 环境使用 Fake 实现。
+- ViewModel 使用构造函数注入。
+
+**验收标准**
+
+- 能解释依赖注入解决什么问题。
+- 能解释 Provides 和 Binds 的区别。
+- 能通过接口替换数据实现。
+
+**总结**
+
+- DI 让对象创建从使用方剥离出来，降低模块耦合。
+- 通过接口注入可以方便替换真实实现和测试实现。
+
+## 20. Room + Repository + 缓存
+
+**学习分支**
+
+- Entity、Dao、Database
+- Repository 缓存策略
+- 网络刷新
+- 本地优先
+- 单一数据源
+- 离线可用
+
+**当天 Demo**：新闻缓存 Demo。
+
+**需求**
+
+- 页面展示新闻列表。
+- 启动先展示本地缓存。
+- 同时请求网络刷新。
+- 网络成功后更新数据库和页面。
+- 网络失败时保留旧数据并提示错误。
+- 详情页从本地数据库读取。
+
+**验收标准**
+
+- 能实现本地优先、网络刷新。
+- 能解释单一数据源。
+- 断网时 App 仍能展示旧数据。
+
+**总结**
+
+- 缓存策略要根据业务时效性设计，新闻列表可以本地优先再刷新。
+- 单一数据源能减少网络数据和本地数据不一致带来的状态混乱。
+
+## 21. Paging 分页
+
+**学习分支**
+
+- Paging 3
+- PagingSource
+- Pager
+- LoadState
+- 下拉刷新
+- 上拉加载
+- 错误重试
+
+**当天 Demo**：分页新闻流。
+
+**需求**
+
+- 新闻列表支持分页。
+- 首次进入展示 loading。
+- 上拉加载更多。
+- 下拉刷新重新加载第一页。
+- 加载失败展示重试按钮。
+- 列表底部展示加载状态。
+
+**验收标准**
+
+- 能处理 refresh、append、error 状态。
+- 能保证分页数据不重复、不乱序。
+- 能解释为什么不能一次加载全部数据。
+
+**总结**
+
+- 分页的核心是控制内存、网络和渲染压力。
+- LoadState 是分页列表处理加载中、失败和重试的关键。
+
+## 22. Gradle + 多模块工程化
+
+**学习分支**
+
+- Gradle 基础
+- Android Gradle Plugin
+- Version Catalog
+- Build Variant
+- debug/release
+- 签名
+- ProGuard/R8
+- 多 Module
+
+**当天 Demo**：新闻 Demo 多模块改造。
+
+**需求**
+
+- 拆成 app、core、feature-news 三个 Module。
+- core 放网络、数据库、通用工具。
+- feature-news 放新闻业务。
+- app 负责组装。
+- debug/release 使用不同 baseUrl。
+- release 开启混淆。
+
+**验收标准**
+
+- 能解释多模块收益和成本。
+- 能管理公共依赖。
+- 能区分 debug/release 配置。
+
+**总结**
+
+- 多模块能提升职责边界、编译隔离和团队协作效率，但也会增加依赖管理成本。
+- Build Variant 适合区分环境、渠道、调试配置。
+
+## 23. 测试
+
+**学习分支**
+
+- 单元测试
+- Instrumented Test
+- ViewModel 测试
+- Repository 测试
+- 协程测试
+- Mock/Fake
+- Compose UI 测试
+
+**当天 Demo**：新闻 Demo 测试补齐。
+
+**需求**
+
+- Repository 测试：网络成功、网络失败、本地缓存命中。
+- ViewModel 测试：进入页面后状态从 Loading 变 Success。
+- 工具函数写普通单元测试。
+- Compose 页面写一个简单 UI 测试。
+
+**验收标准**
+
+- 能区分单元测试和仪器测试。
+- 能用 Fake 数据源隔离外部依赖。
+- 能测试协程和 Flow 状态变化。
+
+**总结**
+
+- 可测试性来自清晰分层和依赖抽象。
+- ViewModel 和 Repository 是业务测试的重点，UI 测试只覆盖关键路径。
+
+## 24. 性能优化
+
+**学习分支**
+
+- 启动优化
+- 卡顿优化
+- ANR
+- 内存泄漏
+- OOM
+- 列表性能
+- Android Studio Profiler
+- LeakCanary
+
+**当天 Demo**：定位并修复一个性能问题。
+
+**需求**
+
+- 在新闻 Demo 或联系人 Demo 中故意制造一个问题。
+- 可选：主线程 sleep、列表图片过大、Activity 泄漏、频繁刷新列表。
+- 使用工具定位问题。
+- 修复问题。
+- 写说明：现象、定位方式、根因、修复方案、结果。
+
+**验收标准**
+
+- 能用工具定位问题。
+- 能解释 ANR 产生原因。
+- 能说明内存泄漏常见场景。
+
+**总结**
+
+- 性能优化不能只靠猜，要先定位瓶颈，再验证修复结果。
+- ANR 本质是主线程长时间无法处理输入、广播或服务生命周期等消息。
+
+## 25. 稳定性 + 安全
+
+**学习分支**
+
+- 崩溃兜底
+- 统一错误类型
+- 空数据处理
+- JSON 解析异常
+- 日志规范
+- HTTPS
+- Token 存储
+- 日志脱敏
+- 混淆
+
+**当天 Demo**：新闻 Demo 错误兜底 + 安全登录。
+
+**需求**
+
+- 新闻 Demo 网络失败不崩溃。
+- JSON 字段缺失不崩溃。
+- 空列表展示空状态。
+- token 失效展示登录提示。
+- 登录 Demo 中 token 不明文打印。
+- 手机号、token 等敏感日志脱敏。
+
+**验收标准**
+
+- 能把异常转换成用户可理解的状态。
+- 能区分开发日志和线上日志。
+- 能解释为什么不能明文保存敏感信息。
+
+**总结**
+
+- 稳定性治理要覆盖网络失败、数据异常、空状态、权限拒绝、系统版本差异。
+- 安全上要避免明文存储敏感数据和打印敏感日志。
+
+## 26. Android 底层：Handler/View 原理
+
+**学习分支**
+
+- Handler 源码流程
+- Looper.loop
+- MessageQueue.next
+- ViewRootImpl
+- Choreographer
+- VSync 基础
+- View 绘制链路
+- 事件分发复盘
+
+**当天 Demo**：原理验证 Demo。
+
+**需求**
+
+- 写一个页面，点击按钮向主线程 Handler 发送延迟消息。
+- 同时打印当前线程和消息执行时间。
+- 自定义 View 打印 onMeasure、onLayout、onDraw 调用顺序。
+- 点击 View 打印事件分发链路。
+
+**验收标准**
+
+- 能把 Handler 消息循环讲清楚。
+- 能把 View 从请求布局到绘制的链路讲清楚。
+- 能解释 UI 刷新为什么依赖主线程消息循环。
+
+**总结**
+
+- Handler 机制是 Android 主线程调度的核心，Activity 生命周期、View 绘制、输入事件最终都和消息循环有关。
+- ViewRootImpl 是 DecorView 和 WindowManager 之间的重要连接点。
+
+## 27. Android 底层：Binder/AIDL
+
+**学习分支**
+
+- 进程隔离
+- IPC
+- Binder 基础
+- AIDL
+- Service 绑定
+- DeadObject/断开处理
+- AMS 启动流程概念
+
+**当天 Demo**：AIDL 跨进程通信。
+
+**需求**
+
+- 定义 AIDL 接口。
+- 服务端提供方法：根据 userId 返回 userName。
+- 客户端绑定远程 Service。
+- 点击按钮调用远程方法并展示结果。
+- 处理远程服务断开。
+
+**验收标准**
+
+- 能跑通跨进程调用。
+- 能解释 Binder 是 Android IPC 核心。
+- 能说明 AIDL 的基本生成和调用流程。
+
+**总结**
+
+- Binder 是 Android 系统服务和应用进程通信的基础。
+- AIDL 是 Binder 的上层封装，帮助生成跨进程接口代码。
