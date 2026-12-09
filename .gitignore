@@ -35,6 +35,10 @@ yarn-error.log*
 debug.log
 .debug/
 
+# agent / 会话副产物
+.uploads/
+public/agent-avatar-demo.html
+
 # env files (can opt-in for committing if needed)
 .env*
 
