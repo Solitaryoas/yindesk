@@ -1,0 +1,53 @@
+---
+title: AsciiSharks
+description: 用字符画鲨鱼生态的 React 动画组件，自带沙箱，挂上去就动。
+---
+
+一个 React 动画组件：Canvas 上逐格绘制字符，模拟鲨鱼和五种小鱼组成的生态。视觉是 ASCII 风，但输出的是画布字形，不是文本，所以能直接当页面背景。
+
+## 来源与许可
+
+- 上游：[stackedlol/ascii-sharks](https://github.com/stackedlol/ascii-sharks)，MIT
+- 内嵌 Geist 字体走 SIL OFL，图标来自 Lucide（ISC）
+- 一共 5 个文件，不需要额外依赖；压缩或二次分发时不能删掉文件里附带的许可证原文
+
+## 接入
+
+```tsx
+import { AsciiSharks } from "./AsciiSharks";
+
+export function Hero() {
+  return (
+    <AsciiSharks
+      sharks={[{ kind: "hammerhead", size: 1.25 }]}
+      fishCount={100}
+      showComposer={false}
+      theme="dark"
+    />
+  );
+}
+```
+
+`AsciiSharks.tsx` 只负责挂载和卸载，动画状态全在引擎里。参数变化走引擎的 `update()`：`sharks`、`seed`、`fishCount` 任一变化会重建整个世界。
+
+## 常用参数
+
+| 参数 | 默认 | 说明 |
+| --- | --- | --- |
+| `seed` | 7 | 随机序列种子，同 seed 可复现同一场动画 |
+| `speed` | 1 | 0.25–2 倍速 |
+| `fishCount` | 按面积算 | 自动计算时限制在 85–340 条 |
+| `sharks` | 4 条默认鲨鱼 | 数组，最多 8 条；每项 `{ kind, size }`，`size` 限制在 0.35–1.25 |
+| `showComposer` | 不传即显示 | 传 `false` 隐藏中间输入框和历史面板，只留纯动画 |
+| `paused` | false | 暂停 |
+| `theme` | 跟随 | 明暗主题 |
+
+键盘交互要 Canvas 获得焦点才生效：空格暂停、R 重播、方向键移动虚拟指针、点击溅水花。开启 `prefers-reduced-motion` 时只渲染一帧静态画面。
+
+## 要注意的地方
+
+- 它自带完整运行时，不是轻量库。引入后页面多一个 Shadow DOM 子树和一条常驻 `requestAnimationFrame`，一屏别放多个实例。
+- 219 KB 的引擎文件里约 130 KB 是两段 base64 内嵌字体，首屏解析比普通组件重。
+- 吃内存的是 Canvas 位图，公式 `宽 × 高 × dpr² × 4 字节`，主画布和背景画布同尺寸。桌面端单实例常见 40–80 MB，其中约 95% 是两块位图。
+- 降内存按效果排序：传 `options.height` 把小屏高度压下来 > 限制父元素宽度 > 减少同屏实例数。dpr 被硬性限制在 2，手机上已经省掉不少。
+- 场景容器默认固定 880px 高（`.ao-scene` 的 `height` 读 `--motion-height`）。父容器比它矮时超出的部分会被裁掉，看首页那种整屏用法要单独把高度设成 100%，见 `components/ascii-sharks/PATCHES.md`。
