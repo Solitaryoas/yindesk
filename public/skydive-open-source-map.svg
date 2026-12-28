@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860" role="img" aria-labelledby="title desc">
+  <title id="title">Skydive 开源替代方案位置图</title>
+  <desc id="desc">以成熟可用度和与 Skydive 目标形态接近度为坐标，比较 Agent S、ThinkFlowLab openSkydive、MiniSkydive、Browser Use、CUA、Microsoft UFO2 和已归档的 UI-TARS Desktop。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #53627a; }
+      .axis { font-size: 13px; font-weight: 700; fill: #53627a; }
+      .tick { font-size: 11px; fill: #8491a5; }
+      .quad { font-size: 12px; font-weight: 700; fill: #7c8aa0; letter-spacing: 1px; }
+      .name { font-size: 13px; font-weight: 700; }
+      .note { font-size: 11.5px; fill: #53627a; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0b1220" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1360" height="860" fill="#f5f7fb"/>
+  <text x="56" y="56" class="title">开源替代方案：成熟度 vs “像 Skydive”的程度</text>
+  <text x="56" y="84" class="subtitle">横轴越高越容易马上用；纵轴越高越接近“通用桌面 + 实时协作 + 可接管”的目标形态。</text>
+
+  <rect x="64" y="116" width="1232" height="616" rx="22" fill="#ffffff" stroke="#dce3ed" filter="url(#shadow)"/>
+
+  <rect x="124" y="176" width="1086" height="484" rx="4" fill="#f8fafc"/>
+  <rect x="667" y="176" width="543" height="242" fill="#eff6ff" opacity="0.72"/>
+  <rect x="124" y="418" width="543" height="242" fill="#fffaf0" opacity="0.78"/>
+  <rect x="667" y="418" width="543" height="242" fill="#f0fdf4" opacity="0.68"/>
+
+  <line x1="124" y1="176" x2="124" y2="660" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="124" y1="660" x2="1210" y2="660" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="667" y1="176" x2="667" y2="660" stroke="#cbd5e1" stroke-dasharray="6 6"/>
+  <line x1="124" y1="418" x2="1210" y2="418" stroke="#cbd5e1" stroke-dasharray="6 6"/>
+
+  <g class="tick">
+    <text x="122" y="680">1</text><text x="338" y="680">2</text><text x="556" y="680">3</text><text x="774" y="680">4</text><text x="992" y="680">5</text>
+    <text x="106" y="654">1</text><text x="106" y="558">2</text><text x="106" y="462">3</text><text x="106" y="366">4</text><text x="106" y="270">5</text>
+  </g>
+  <text x="548" y="704" class="axis" text-anchor="middle">成熟度 / 开箱可用度 →</text>
+  <text x="78" y="420" class="axis" transform="rotate(-90 78 420)" text-anchor="middle">与 Skydive 目标形态的接近度 →</text>
+
+  <text x="683" y="202" class="quad">研究 / 前沿试验</text>
+  <text x="1030" y="202" class="quad">优先候选</text>
+  <text x="144" y="646" class="quad">暂不建议作为主线</text>
+  <text x="690" y="646" class="quad">成熟，但场景更窄</text>
+
+  <circle cx="305" cy="371" r="24" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <text x="305" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">归档</text>
+  <text x="338" y="359" class="name">UI-TARS Desktop</text>
+  <text x="338" y="378" class="note">2026-11 已归档，不适合做新基座</text>
+
+  <circle cx="520" cy="252" r="31" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="520" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">实时</text>
+  <text x="560" y="238" class="name">MiniSkydive</text>
+  <text x="560" y="258" class="note">最接近全双工体验；很新，除 macOS 外多为预览</text>
+
+  <circle cx="730" cy="348" r="29" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="730" y="353" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">直接</text>
+  <text x="768" y="330" class="name">ThinkFlowLab/openSkydive</text>
+  <text x="768" y="350" class="note">直接替代；年轻，非连续视频流</text>
+
+  <circle cx="978" cy="367" r="38" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="978" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">首选</text>
+  <text x="1025" y="350" class="name">Agent S</text>
+  <text x="1025" y="371" class="note">通用桌面、跨平台、活跃维护</text>
+  <text x="1025" y="390" class="note">仍是截图回合制，未复刻实时视频流</text>
+
+  <circle cx="1100" cy="620" r="36" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="1100" y="625" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">浏览器</text>
+  <text x="1050" y="610" text-anchor="end" class="name">Browser Use</text>
+  <text x="1050" y="630" text-anchor="end" class="note">浏览器自动化最成熟；不控制桌面</text>
+
+  <circle cx="960" cy="548" r="28" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="960" y="553" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">驱动</text>
+  <text x="998" y="538" class="name">CUA</text>
+  <text x="998" y="558" class="note">驱动 / 沙箱底座；需自带 Agent</text>
+
+  <circle cx="740" cy="545" r="30" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+  <text x="740" y="550" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">Windows</text>
+  <text x="778" y="535" class="name">Microsoft UFO²</text>
+  <text x="778" y="555" class="note">Windows 原生；跨平台不足</text>
+
+  <path d="M 1086 246 l 8 18 20 2 -15 13 5 20 -18 -10 -18 10 5 -20 -15 -13 20 -2z" fill="#0f172a"/>
+  <text x="1116" y="258" class="name">OpenAI Skydive</text>
+  <text x="1116" y="278" class="note">参考点：当前为闭源产品，不是开源候选</text>
+
+  <rect x="64" y="760" width="1232" height="62" rx="16" fill="#0f172a"/>
+  <text x="88" y="788" font-size="14" font-weight="700" fill="#ffffff">建议：</text>
+  <text x="150" y="788" font-size="13.5" fill="#dbeafe">默认选 Agent S；只做网页任务选 Browser Use；研究流式交互选 MiniSkydive / openSkydive，暂不要直接上生产。</text>
+  <text x="88" y="809" font-size="11.5" fill="#94a3b8">圆点位置是 2026-12-25 基于公开仓库、文档与发行状态的编辑判断，不是统一实测跑分。</text>
+</svg>

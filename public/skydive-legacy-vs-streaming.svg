@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
+  <title id="title">传统截图回合制与 Skydive 流式控制对比</title>
+  <desc id="desc">左侧展示传统计算机操作 Agent 的截图、推理、动作、再截图循环；右侧展示 Skydive 持续视频与音频流、连续观测、同步安全检查和用户优先接管。</desc>
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #53627a; }
+      .panel-title { font-size: 18px; font-weight: 700; }
+      .box-title { font-size: 16px; font-weight: 700; }
+      .small { font-size: 13px; fill: #53627a; }
+      .tiny { font-size: 11.5px; fill: #6b778c; }
+      .official { font-size: 11px; font-weight: 700; fill: #0f6b5f; }
+      .inferred { font-size: 11px; font-weight: 700; fill: #9a5b00; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0b1220" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="780" fill="#f5f7fb"/>
+  <text x="56" y="58" class="title">旧循环 vs Skydive：真正被重构的是“观察—动作”往返</text>
+  <text x="56" y="88" class="subtitle">核心变化不是换了更大的模型，而是把“按需截屏的回合制”改成“持续感知的实时控制”。</text>
+
+  <rect x="46" y="116" width="616" height="608" rx="22" fill="#ffffff" stroke="#dce3ed" filter="url(#shadow)"/>
+  <rect x="738" y="116" width="616" height="608" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <rect x="72" y="142" width="214" height="30" rx="15" fill="#eef2f7"/>
+  <text x="90" y="162" class="panel-title">传统：截图回合制</text>
+  <text x="765" y="162" class="panel-title" fill="#1d4ed8">Skydive：持续流式控制</text>
+  <rect x="72" y="184" width="128" height="24" rx="12" fill="#fff7e6"/>
+  <text x="86" y="201" class="inferred">多数开源 Agent 的形态</text>
+  <rect x="765" y="184" width="88" height="24" rx="12" fill="#e7f8f4"/>
+  <text x="778" y="201" class="official">官方披露</text>
+
+  <g>
+    <rect x="118" y="236" width="270" height="62" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="144" cy="267" r="14" fill="#64748b"/>
+    <text x="139" y="272" font-size="12" font-weight="700" fill="#ffffff">1</text>
+    <text x="170" y="262" class="box-title">请求截屏</text>
+    <text x="170" y="283" class="small">模型需要先看到当前画面</text>
+    <line x1="253" y1="298" x2="253" y2="327" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="118" y="334" width="270" height="62" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="144" cy="365" r="14" fill="#64748b"/>
+    <text x="139" y="370" font-size="12" font-weight="700" fill="#ffffff">2</text>
+    <text x="170" y="360" class="box-title">生成并上传截图</text>
+    <text x="170" y="381" class="small">编码、上送、等待模型</text>
+    <line x1="253" y1="396" x2="253" y2="425" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="118" y="432" width="270" height="62" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="144" cy="463" r="14" fill="#64748b"/>
+    <text x="139" y="468" font-size="12" font-weight="700" fill="#ffffff">3</text>
+    <text x="170" y="458" class="box-title">模型决定下一步动作</text>
+    <text x="170" y="479" class="small">点击、输入、滚动或回复</text>
+    <line x1="253" y1="494" x2="253" y2="523" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="118" y="530" width="270" height="62" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="144" cy="561" r="14" fill="#64748b"/>
+    <text x="139" y="566" font-size="12" font-weight="700" fill="#ffffff">4</text>
+    <text x="170" y="556" class="box-title">执行动作</text>
+    <text x="170" y="577" class="small">桌面执行器代用户操作</text>
+    <line x1="253" y1="592" x2="253" y2="621" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="118" y="628" width="270" height="56" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="140" y="652" class="box-title">应用刷新 → 再发起一次截屏</text>
+    <text x="140" y="672" class="small">整套流程形成下一轮往返</text>
+    <path d="M 388 656 C 444 656 444 266 388 266" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowAmber)"/>
+    <rect x="408" y="418" width="208" height="84" rx="14" fill="#fffbeb" stroke="#fbbf24"/>
+    <text x="426" y="446" class="box-title">回合制开销</text>
+    <text x="426" y="468" class="small">每个动作都等待：</text>
+    <text x="426" y="488" class="small">截屏 → 网络 → 推理 → 回传</text>
+  </g>
+
+  <g>
+    <rect x="768" y="232" width="276" height="54" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="786" y="255" class="box-title">实时屏幕视频流</text>
+    <text x="786" y="275" class="small">执行动作期间也持续观测</text>
+
+    <rect x="1056" y="232" width="264" height="54" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="1074" y="255" class="box-title">语音 → 音频 Token 流</text>
+    <text x="1074" y="275" class="small">直接进入模型；可边说边改</text>
+
+    <path d="M 906 288 L 906 314 Q 906 332 924 332 L 1044 332" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <path d="M 1188 288 L 1188 314 Q 1188 332 1170 332 L 1064 332" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+    <rect x="836" y="340" width="388" height="78" rx="18" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="1030" y="372" text-anchor="middle" class="box-title" font-size="18">GPT-6.1 Terra</text>
+    <text x="1030" y="396" text-anchor="middle" class="small">连续理解画面、时间变化、语音与新指令</text>
+
+    <line x1="906" y1="420" x2="906" y2="456" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <rect x="770" y="464" width="274" height="66" rx="14" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="792" y="491" class="box-title">候选动作 + 屏幕叠加</text>
+    <text x="792" y="513" class="small">点击 / 输入 / 标注 / 讲解</text>
+
+    <line x1="1044" y1="496" x2="1080" y2="496" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <rect x="1086" y="464" width="224" height="66" rx="14" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="1108" y="491" class="box-title">同步安全门</text>
+    <text x="1108" y="513" class="small">先拦截，再允许动作提交</text>
+
+    <path d="M 1198 532 L 1198 558 L 910 558 L 910 586" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <rect x="770" y="594" width="274" height="66" rx="14" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="792" y="621" class="box-title">桌面执行器</text>
+    <text x="792" y="643" class="small">执行点击、键入与快捷键</text>
+
+    <rect x="1080" y="574" width="232" height="54" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="1100" y="597" class="box-title">用户输入优先</text>
+    <text x="1100" y="616" class="small">移动鼠标 / 键盘 / 新指令 → 暂停或改向</text>
+    <path d="M 1080 604 L 1048 604" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <path d="M 770 630 C 730 630 730 260 770 260" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <rect x="46" y="738" width="1308" height="28" rx="10" fill="#eaf0f7"/>
+  <text x="62" y="757" class="tiny">事实边界：官方确认“实时视频/音频流、同步两级安全、用户输入优先”；传输协议、编码、帧率、动作 schema 与云端拆分方式均未公开，不能把具体实现当作已知事实。</text>
+</svg>
